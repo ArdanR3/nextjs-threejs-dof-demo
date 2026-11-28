@@ -1,0 +1,1 @@
+import { render, screen } from '@testing-library/react';\nimport DepthOfField from '../components/DepthOfField';\n\ntest('renders depth of field canvas', () => {\n  render(<DepthOfField />);\n  const canvas = screen.getByTestId('dof-canvas');\n  expect(canvas).toBeInTheDocument();\n});\n

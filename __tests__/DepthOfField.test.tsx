@@ -1,17 +1,1 @@
-import { render } from '@testing-library/react';
-import { DepthOfField } from '@/components/DepthOfField';
-import { Canvas } from '@react-three/fiber';
-
-/**
- * Simple smoke test that the DepthOfField component mounts without throwing.
- */
-test('DepthOfField renders inside Canvas', () => {
-  const { container } = render(
-    <Canvas>
-      <DepthOfField focus={0.5} bokehScale={2} />
-    </Canvas>
-  );
-  // The Canvas creates a <canvas> element in the DOM
-  const canvas = container.querySelector('canvas');
-  expect(canvas).toBeInTheDocument();
-});
+import { render, screen } from '@testing-library/react';\nimport DepthOfField from '../src/components/DepthOfField';\n\njest.mock('three', () => {\n  const actual = jest.requireActual('three');\n  return {\n    ...actual,\n    WebGLRenderer: jest.fn().mockImplementation(() => ({\n      setSize: jest.fn(),\n      render: jest.fn(),\n      domElement: document.createElement('canvas'),\n      dispose: jest.fn()\n    })),\n    Scene: jest.fn().mockImplementation(() => ({ add: jest.fn() })),\n    PerspectiveCamera: jest.fn().mockImplementation(() => ({})),\n    Mesh: jest.fn().mockImplementation(() => ({})),\n    BoxGeometry: jest.fn(),\n    ShaderMaterial: jest.fn()\n  };\n});\n\ndescribe('DepthOfField component', () => {\n  it('renders canvas element', () => {\n    render(<DepthOfField />);\n    const canvas = screen.getByRole('img', { hidden: true });\n    expect(canvas).toBeInTheDocument();\n  });\n});

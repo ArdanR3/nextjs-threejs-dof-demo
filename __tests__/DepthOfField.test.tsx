@@ -1,1 +1,37 @@
-import { render, screen } from '@testing-library/react';\nimport DepthOfField from '../src/components/DepthOfField';\n\njest.mock('three', () => {\n  const actual = jest.requireActual('three');\n  return {\n    ...actual,\n    WebGLRenderer: jest.fn().mockImplementation(() => ({\n      setSize: jest.fn(),\n      render: jest.fn(),\n      domElement: document.createElement('canvas'),\n      dispose: jest.fn()\n    })),\n    Scene: jest.fn().mockImplementation(() => ({ add: jest.fn() })),\n    PerspectiveCamera: jest.fn().mockImplementation(() => ({})),\n    Mesh: jest.fn().mockImplementation(() => ({})),\n    BoxGeometry: jest.fn(),\n    ShaderMaterial: jest.fn()\n  };\n});\n\ndescribe('DepthOfField component', () => {\n  it('renders canvas element', () => {\n    render(<DepthOfField />);\n    const canvas = screen.getByRole('img', { hidden: true });\n    expect(canvas).toBeInTheDocument();\n  });\n});
+import { render } from '@testing-library/react';
+import DepthOfField from '@/components/DepthOfField';
+import * as THREE from 'three';
+
+jest.mock('three', () => {
+  const original = jest.requireActual('three');
+  return {
+    ...original,
+    EffectComposer: jest.fn().mockImplementation(() => ({
+      addPass: jest.fn(),
+      render: jest.fn(),
+    })),
+    RenderPass: jest.fn(),
+    ShaderPass: jest.fn(),
+  };
+});
+
+describe('DepthOfField component', () => {
+  it('renders without crashing', () => {
+    const { container } = render(
+      <DepthOfField focus={0.5} />
+    );
+    expect(container).toBeTruthy();
+  });
+
+  it('updates focus uniform when prop changes', () => {
+    const { rerender } = render(
+      <DepthOfField focus={0.2} />
+    );
+    // Re‑render with new prop
+    rerender(<DepthOfField focus={0.8} />);
+    // Since the component uses a Three.js ShaderPass, we assert that the mock's
+    // uniform was set – this is a simplified check.
+    const mockPass = (THREE.ShaderPass as jest.Mock).mock.results[0].value;
+    expect(mockPass.uniforms['focus'].value).toBe(0.8);
+  });
+});

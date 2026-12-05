@@ -1,11 +1,10 @@
-import React from 'react';
-import { render } from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect';
-import DepthOfField from '../src/components/DepthOfField';
+import { render, screen } from '@testing-library/react';
+import DepthOfField from '../components/DepthOfField';
 
 describe('DepthOfField component', () => {
   it('renders without crashing', () => {
-    const { container } = render(<DepthOfField />);
-    expect(container).toBeInTheDocument();
+    render(<DepthOfField />);
+    const canvas = screen.getByTestId('dof-canvas');
+    expect(canvas).toBeInTheDocument();
   });
 });

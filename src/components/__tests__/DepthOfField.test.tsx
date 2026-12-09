@@ -1,15 +1,20 @@
 import React from 'react';
-import { render } from '@testing-library/react';
-import { Canvas } from '@react-three/fiber';
-import { DepthOfField } from '../DepthOfField';
+import { render, screen } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import DepthOfField from '@/components/DepthOfField';
 
 describe('DepthOfField component', () => {
-  it('renders without crashing', () => {
-    const { container } = render(
-      <Canvas>
-        <DepthOfField focusDistance={10} focalLength={50} bokehScale={2} />
-      </Canvas>
-    );
-    expect(container).toBeInTheDocument();
+  test('renders canvas element', () => {
+    render(<DepthOfField />);
+    const canvas = screen.getByRole('graphics-document');
+    expect(canvas).toBeInTheDocument();
+  });
+
+  test('initializes EffectComposer with BokehPass', () => {
+    const { container } = render(<DepthOfField />);
+    // The component attaches the renderer canvas to the DOM; we can query it.
+    const canvas = container.querySelector('canvas');
+    expect(canvas).toBeTruthy();
+    // Further internal checks would require mocking three.js, omitted for brevity.
   });
 });

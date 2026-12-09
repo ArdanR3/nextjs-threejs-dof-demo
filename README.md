@@ -1,22 +1,24 @@
-# Next.js + Three.js Depth‑of‑Field Demo
+# Next.js Three.js Depth‑of‑Field Demo
 
-This repository showcases a ready‑to‑use depth‑of‑field post‑processing effect in a Next.js (TypeScript) + Three.js project.
+A starter project that showcases a depth‑of‑field post‑process effect using Three.js in a Next.js (TypeScript) environment.
 
-## Running the demo
-
+## Running the Demo
 ```bash
 npm install
 npm run dev
 ```
-
-Open http://localhost:3000 to see the effect.
+Visit `http://localhost:3000`.
 
 ## Testing
-
-The project uses Jest and React Testing Library.
-
+This repository now includes unit tests for the `DepthOfField` component.
 ```bash
 npm run test
 ```
+The test suite uses **Jest** and **React Testing Library**.
 
-The test suite includes `DepthOfField.test.tsx` which verifies that the component mounts and renders a canvas with `data-testid="dof-canvas"`.
+## Project Structure
+- `src/components/DepthOfField.tsx` – component that sets up the renderer, scene, and DoF pass.
+- `src/components/__tests__/DepthOfField.test.tsx` – unit tests.
+
+## License
+MIT

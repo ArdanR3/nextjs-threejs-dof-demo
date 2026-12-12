@@ -1,16 +1,1 @@
-import { render } from '@testing-library/react';
-import { Canvas } from '@react-three/fiber';
-import DepthOfField from '../src/components/DepthOfField';
-
-/**
- * Simple sanity test that ensures the DepthOfField component mounts without errors.
- */
-test('DepthOfField renders inside Canvas', () => {
-  const { container } = render(
-    <Canvas>
-      <DepthOfField focusDistance={0.02} focalLength={0.1} bokehScale={2} />
-    </Canvas>
-  );
-  // The component renders a <EffectComposer> internally; we just verify the DOM exists.
-  expect(container.querySelector('canvas')).toBeInTheDocument();
-});
+import React from 'react';\nimport { render, screen } from '@testing-library/react';\nimport '@testing-library/jest-dom';\nimport DepthOfField from '../components/DepthOfField';\n\n/**\n * The DepthOfField component renders a canvas with a post‑processing pass.\n * We expose a `data-testid="dof-canvas"` on the canvas element for testing.\n */\n\ntest('renders DepthOfField component without crashing', () => {\n  render(<DepthOfField />);\n  const canvas = screen.getByTestId('dof-canvas');\n  expect(canvas).toBeInTheDocument();\n});\n
